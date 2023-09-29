@@ -1,4 +1,4 @@
-Example GUIs
+Example GUI configurations for SkiesGUIs! More will be added over time. Feel free to send in any you create!
 
 # Default
 Default example GUI provided with the Mod.
