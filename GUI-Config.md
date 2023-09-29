@@ -64,29 +64,29 @@ Items define what the GUI contains and how they behave when interacting with the
   }
 }
 ```
-### Display
+## Display
 These options will change how the item looks in the GUI
-#### Item (required)
+### Item (required)
 An item identifier (combination of `modid:itemid`). This can be any item, vanilla or modded. Unknown item stacks will default to `minecraft:air`.
 > ```json
 > "item": "minecraft:stone"
 > ```
-#### Slots
+### Slots
 A list of slots that this item will be inserted into. This value should be between `0` and the (`size` * 9) - 1. EX: if `"size: 3"`, then between `0` and `26`. Defaults to an empty list if not provided.
 > ```json
 > "slots": [0, 1, 7, 8]
 > ```
-#### Amount
+### Amount
 The amount of this item that should be displayed in each slot. Defaults to 1 if not provided.
 > ```json
 > "amount": 10
 > ```
-#### Name
+### Name
 The name to override the item with. Defaults to the Items normal name if not provided.
 > ```json
 > "name": "<red>Example Stone"
 > ```
-#### Lore
+### Lore
 A list of lore to override the item with. Defaults to an empty list if not provided.
 > ```json
 > "lore": [
@@ -94,7 +94,7 @@ A list of lore to override the item with. Defaults to an empty list if not provi
 >   "<gray>Example Line 2"
 > ]
 > ```
-#### NBT
+### NBT
 An NBT Compound that is set onto the item. This follows the same formatting as applying NBT to an item via `/give`. No additional NBT is applied if not provided.
 > ```json
 > "nbt": {
@@ -107,5 +107,5 @@ An NBT Compound that is set onto the item. This follows the same formatting as a
 >   "HideFlags": 1
 > }
 > ```
-### Actions
+## Actions
 Actions are performed when interacting with item in some way (clicking and dropping). 
