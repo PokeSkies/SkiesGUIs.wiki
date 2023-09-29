@@ -1,20 +1,33 @@
 This guide explains creating and editing GUIs
 
-# GUI:
+# GUI Options
 These options define the GUI used and what settings are applied to it
-```json
-{
-  "title": "<dark_gray>Example GUI",
-  "size": 3,
-  "items": {}
-}
-```
+> ```json
+> {
+>   "title": "<dark_gray>Example GUI",
+>   "size": 3,
+>   "items": {}
+> }
+> ```
 
 ### Title (required)
+The message displayed at the top of the GUI.
+> ```json
+> "title": "<dark_gray>Example Title"
+> ```
 ### Size (required)
+The number of rows the GUI should contain. Integer value between `1` and `6`.
+> ```json
+> "size": 3
+> ```
 ### Items (required)
-# Items
-Items define what the GUI contains and how they behave when interacting with them. The `items` section is a MAP node, meaning each entry needs its unique string identifier.
+A MAP of items to display. Each entry needs its unique string identifier. See the [Items](#items) section below.
+> ```json
+> "items": {}
+> ```
+
+# Item Options
+Items define what the GUI contains and how they behave when interacting with them. 
 ```json
 {
   "title": "<dark_gray>Example GUI",
@@ -54,10 +67,45 @@ Items define what the GUI contains and how they behave when interacting with the
 ### Display
 These options will change how the item looks in the GUI
 #### Item (required)
-#### Slots (defaulted to none)
-#### Count (defaults to 1)
-#### Name (defaults to Item name)
-#### Lore (defaults to Item lore)
-#### NBT (defaults to Item NBT)
+An item identifier (combination of `modid:itemid`). This can be any item, vanilla or modded. Unknown item stacks will default to `minecraft:air`.
+> ```json
+> "item": "minecraft:stone"
+> ```
+#### Slots
+A list of slots that this item will be inserted into. This value should be between `0` and the (`size` * 9) - 1. EX: if `"size: 3"`, then between `0` and `26`. Defaults to an empty list if not provided.
+> ```json
+> "slots": [0, 1, 7, 8]
+> ```
+#### Amount
+The amount of this item that should be displayed in each slot. Defaults to 1 if not provided.
+> ```json
+> "amount": 10
+> ```
+#### Name
+The name to override the item with. Defaults to the Items normal name if not provided.
+> ```json
+> "name": "<red>Example Stone"
+> ```
+#### Lore
+A list of lore to override the item with. Defaults to an empty list if not provided.
+> ```json
+> "lore": [
+>   "<gray>Example Line 1",
+>   "<gray>Example Line 2"
+> ]
+> ```
+#### NBT
+An NBT Compound that is set onto the item. This follows the same formatting as applying NBT to an item via `/give`. No additional NBT is applied if not provided.
+> ```json
+> "nbt": {
+>   "Enchantments": [
+>     {
+>       "lvl": 3,
+>       "id": "minecraft:unbreaking"
+>     }
+>   ],
+>   "HideFlags": 1
+> }
+> ```
 ### Actions
 Actions are performed when interacting with item in some way (clicking and dropping). 
