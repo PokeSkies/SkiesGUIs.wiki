@@ -82,7 +82,7 @@ The amount of this item that should be displayed in each slot. Defaults to 1 if 
 > "amount": 10
 > ```
 #### Name
-The name to override the item with. Defaults to the Items normal name if not provided.
+The name to override the item with. Defaults to the item's normal name if not provided.
 > ```json
 > "name": "<red>Example Stone"
 > ```
@@ -108,7 +108,7 @@ An NBT Compound that is set onto the item. This follows the same formatting as a
 > }
 > ```
 ## Actions
-Actions are performed when interacting with item in some way (clicking and dropping). 
+A MAP of actions that are performed when interacting with an item in some way (clicking and dropping). Each entry needs its unique string identifier.
 > ```json
 > "actions": {
 >   "action_1": {
@@ -124,9 +124,24 @@ Actions are performed when interacting with item in some way (clicking and dropp
 > }
 > ```
 #### Type (required)
-#### Click (required)
+The type of action that this entry is. Must be in full capitalization. A list of types can be found in [Action Types](#action-types).
+> ```json
+> "type": "MESSAGE"
+> ```
+#### Click
+The type of click that is required for this action to execute. Must be in full capitalization. A list of types can be found in [Click Types](#click-types). Defaults to ALL if not provided.
+> ```json
+> "click": "ALL"
+> ```
 #### Additional Options
+Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
 ### Action Types
+| Identifier      | Description                  | Options                                                   |
+|-----------------|------------------------------|-----------------------------------------------------------|
+| MESSAGE         | Send a message to the player | <pre>"message": "\<message here\>"</pre><tr></tr>         |
+| COMMAND_CONSOLE | Run a command as the console | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
+| COMMAND_PLAYER  | Run a command as the player  | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
+### Click Types
 
 #### 
