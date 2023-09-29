@@ -64,7 +64,7 @@ Items define what the GUI contains and how they behave when interacting with the
   }
 }
 ```
-## Display
+## Display Options
 These options will change how the item looks in the GUI
 #### Item (required)
 An item identifier (combination of `modid:itemid`). This can be any item, vanilla or modded. Unknown item stacks will default to `minecraft:air`.
