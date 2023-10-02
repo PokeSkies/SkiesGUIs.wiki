@@ -190,6 +190,27 @@ Define when an action is allowed to execute using conditionals. All listed requi
 #### Additional Options
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
+### Action Types
+| Identifier      | Description                         | Options                                                   |
+|-----------------|-------------------------------------|-----------------------------------------------------------|
+| MESSAGE         | Send a message to the player        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
+| COMMAND_CONSOLE | Run a command as the console        | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
+| COMMAND_PLAYER  | Run a command as the player         | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
+| BROADCAST       | Broadcast a message to all players  | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
+| PLAYSOUND       | Play a sound to the player          | <pre>"sound": "\<sound identifier\>",<br>"volume": "\<float 0.0-1.0\>",<br>"pitch": "\<float 0.0-1.0\>"</pre><tr></tr> |
+| OPEN_GUI        | Open a SkiesGUI for the player      | <pre>"id": "\<gui id\>"</pre><tr></tr> |
+| CLOSE_GUI       | Close this SkiesGUI for the player  | None |
+| GIVE_XP         | Give XP to the player               | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
+
+### Requirement Types
+| Identifier      | Description                          | Options                                                                                    |
+|-----------------|--------------------------------------|--------------------------------------------------------------------------------------------|
+| PERMISSION      | Check if the player has a permission | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
+| ITEM            | Check if the player has an item      | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+
+
+
+
 ## Requirements
 Requirements are a list of checks that must succeed for a GUI to open, Item to display, or Action to activate, depending on where it's used. A MAP of requirements must be listed that are checked when activated. A list of deny and success actions can then be defined that will activate when any requirement has failed or all have succeeded, respectively. Each entry in the requirements section must have a unique string identifier. See [Requirement Types](#requirement-types) for the types and additonal options. 
 > ```json
@@ -248,26 +269,6 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 >   }
 > },
 > ```
-
-
-
-### Action Types
-| Identifier      | Description                         | Options                                                   |
-|-----------------|-------------------------------------|-----------------------------------------------------------|
-| MESSAGE         | Send a message to the player        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
-| COMMAND_CONSOLE | Run a command as the console        | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
-| COMMAND_PLAYER  | Run a command as the player         | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
-| BROADCAST       | Broadcast a message to all players  | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
-| PLAYSOUND       | Play a sound to the player          | <pre>"sound": "\<sound identifier\>",<br>"volume": "\<float 0.0-1.0\>",<br>"pitch": "\<float 0.0-1.0\>"</pre><tr></tr> |
-| OPEN_GUI        | Open a SkiesGUI for the player      | <pre>"id": "\<gui id\>"</pre><tr></tr> |
-| CLOSE_GUI       | Close this SkiesGUI for the player  | None |
-| GIVE_XP         | Give XP to the player               | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
-
-### Requirement Types
-| Identifier      | Description                          | Options                                                                                    |
-|-----------------|--------------------------------------|--------------------------------------------------------------------------------------------|
-| PERMISSION      | Check if the player has a permission | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
-| ITEM            | Check if the player has an item      | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
 
 
 ### Click Types
