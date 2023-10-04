@@ -11,7 +11,7 @@ These options define the GUI used and what settings are applied to it
 > ```
 
 ### Title (required)
-The message displayed at the top of the GUI.
+The message displayed at the top of the GUI. Uses [MiniMessage formatting](https://docs.advntr.dev/minimessage/format.html)!
 > ```json
 > "title": "<dark_gray>Example Title"
 > ```
@@ -89,12 +89,12 @@ The amount of this item that should be displayed in each slot. Defaults to 1 if 
 > "amount": 10
 > ```
 #### Name
-The name to override the item with. Defaults to the item's normal name if not provided.
+The name to override the item with. Defaults to the item's normal name if not provided. Uses [MiniMessage formatting](https://docs.advntr.dev/minimessage/format.html)!
 > ```json
 > "name": "<red>Example Stone"
 > ```
 #### Lore
-A list of lore to override the item with. Defaults to an empty list if not provided.
+A list of lore to override the item with. Defaults to an empty list if not provided. Uses [MiniMessage formatting](https://docs.advntr.dev/minimessage/format.html)!
 > ```json
 > "lore": [
 >   "<gray>Example Line 1",
