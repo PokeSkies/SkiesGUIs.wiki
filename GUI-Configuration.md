@@ -120,13 +120,25 @@ The priority of this item to the defined slots compared to other items. The clos
 > "priority": 10
 > ```
 #### View Requirements
-Define when an item is allowed to be displayed using conditionals. All listed requirements must be met in order for the item to be displayed. Useful in combination with [Priority](#priority) to display different items using conditionals. See [Requirements](#requirements) for more information on requirements.
+Define when an item is allowed to be displayed using conditionals. All listed requirements must be met in order for the item to be displayed. Useful in combination with [Priority](#priority) to display different items using conditionals. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
 > ```json
 > "view_requirements": {
 >   "requirements": {
 >     "click_requirement_1": {
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
+>     }
+>   }
+>   "deny_actions": {
+>     "deny_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<red>You do not have permission!"]
+>     }
+>   },
+>   "success_actions": {
+>     "success_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<green>You do have permission!"]
 >     }
 >   }
 > },
@@ -216,9 +228,9 @@ Additional options are available depending on the type of action used. See [Acti
 
 
 ## Requirements
-Requirements are a list of checks that must succeed for a GUI to open, Item to display, or Action to activate, depending on where it's used. A MAP of requirements must be listed that are checked when activated. A list of deny and success actions can then be defined (<b>ONLY FOR CLICK REQUIREMENTS FOR NOW</b>) that will activate when any requirement has failed or all have succeeded, respectively. Each entry in the requirements section must have a unique string identifier. See [Requirement Types](#requirement-types) for the types and additonal options. 
+Requirements are a list of checks that must succeed for a GUI to open, Item to display, or Action to activate, depending on where it's used. A MAP of requirements must be listed that are checked when activated. A list of deny and success actions can then be defined that will activate when any requirement has failed or all have succeeded, respectively. Each entry in the requirements section must have a unique string identifier. See [Requirement Types](#requirement-types) for the types and additonal options. 
 > ```json
-> "click_requirements": {
+> "<type>_requirements": {
 >   "requirements": {
 >     "click_requirement_1": {
 >       "type": "PERMISSION",
@@ -253,7 +265,7 @@ The type of comparison that this requirement should do. The usage changes depend
 #### Additional Options
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
-### Deny Actions (<b>ONLY FOR CLICK REQUIREMENTS FOR NOW</b>)
+### Deny Actions
 A MAP of actions that are performed when any requirement has failed. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "deny_actions": {
@@ -263,7 +275,7 @@ A MAP of actions that are performed when any requirement has failed. Each entry 
 >   }
 > },
 > ```
-### Success Actions (<b>ONLY FOR CLICK REQUIREMENTS FOR NOW</b>)
+### Success Actions
 A MAP of actions that are performed when all requirements has succeeded. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "success_actions": {
