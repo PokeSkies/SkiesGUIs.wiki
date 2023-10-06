@@ -25,8 +25,69 @@ A MAP of items to display. Each entry needs its unique string identifier. See th
 > ```json
 > "items": {}
 > ```
+### Alias Commands
+A list of commands that can be used to access this GUI. Each entry is a new command, which should only be one word and unused by another mod. **A restart is required to register commands**!
+> ```json
+> "alias_commands": [
+>   "example"
+> ]
+> ```
+### Open Actions
+A list of Actions that are executed when the GUI is opened. Any [Open Requirements]() must succeed before any actions are executed. Each action can have [Requirements](#requirement) defined that must also succeed before each actions is executed. See [Actions](#actions) for more information.
+> ```json
+> "open_actions": {
+>   "action_1": {
+>     "type": "COMMAND_CONSOLE",
+>     "click": "ANY",
+>     "commands": ["give %player% diamond 1"]
+>   },
+>   "action_2": {
+>     "type": "MESSAGE",
+>     "click": "ANY",
+>     "message": ["<blue>Thanks for opening my menu!"]
+>   }
+> }
+### Close Actions
+A list of Actions that are executed when the GUI is closed. Each action can have [Requirements](#requirement) defined that must also succeed before each actions is executed. See [Actions](#actions) for more information.
+> ```json
+> "close_actions": {
+>   "action_1": {
+>     "type": "COMMAND_CONSOLE",
+>     "click": "ANY",
+>     "commands": ["give %player% diamond_sword 1"]
+>   },
+>   "action_2": {
+>     "type": "MESSAGE",
+>     "click": "ANY",
+>     "message": ["<red>Sad to see you go. Take this for the road!"]
+>   }
+> }
+### Open Requirements
+Define requirements that must be met before a GUI can be opened. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
+> ```json
+> "view_requirements": {
+>   "requirements": {
+>     "click_requirement_1": {
+>       "type": "PERMISSION",
+>       "permission": "test.permission"
+>     }
+>   },
+>   "deny_actions": {
+>     "deny_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<red>You do not have permission!"]
+>     }
+>   },
+>   "success_actions": {
+>     "success_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<green>You do have permission!"]
+>     }
+>   }
+> },
+> ```
 
-# Item Options
+# Items
 Items define what the GUI contains and how they behave when interacting with them. 
 ```json
 {
@@ -58,12 +119,12 @@ Items define what the GUI contains and how they behave when interacting with the
       "actions": {
         "action_1": {
           "type": "COMMAND_CONSOLE",
-          "click": "ALL",
+          "click": "ANY",
           "commands": ["give %player% diamond_sword 1"]
         },
         "action_2": {
           "type": "MESSAGE",
-          "click": "ALL",
+          "click": "ANY",
           "message": ["<blue>You have received the Example Sword!"]
         }
       }
@@ -71,29 +132,27 @@ Items define what the GUI contains and how they behave when interacting with the
   }
 }
 ```
-## Display Options
-These options will change how the item looks in the GUI
-#### Item (required)
+### Item (required)
 An item identifier (combination of `modid:itemid`). This can be any item, vanilla or modded. Unknown item stacks will default to `minecraft:air`.
 > ```json
 > "item": "minecraft:stone"
 > ```
-#### Slots
+### Slots
 A list of slots that this item will be inserted into. This value should be between `0` and the (`size` * 9) - 1. EX: if `"size: 3"`, then between `0` and `26`. Defaults to an empty list if not provided.
 > ```json
 > "slots": [0, 1, 7, 8]
 > ```
-#### Amount
+### Amount
 The amount of this item that should be displayed in each slot. Defaults to 1 if not provided.
 > ```json
 > "amount": 10
 > ```
-#### Name
+### Name
 The name to override the item with. Defaults to the item's normal name if not provided. Uses [MiniMessage formatting](https://docs.advntr.dev/minimessage/format.html)!
 > ```json
 > "name": "<red>Example Stone"
 > ```
-#### Lore
+### Lore
 A list of lore to override the item with. Defaults to an empty list if not provided. Uses [MiniMessage formatting](https://docs.advntr.dev/minimessage/format.html)!
 > ```json
 > "lore": [
@@ -101,7 +160,7 @@ A list of lore to override the item with. Defaults to an empty list if not provi
 >   "<gray>Example Line 2"
 > ]
 > ```
-#### NBT
+### NBT
 An NBT Compound that is set onto the item. This follows the same formatting as applying NBT to an item via `/give`. No additional NBT is applied if not provided.
 > ```json
 > "nbt": {
@@ -114,12 +173,12 @@ An NBT Compound that is set onto the item. This follows the same formatting as a
 >   "HideFlags": 1
 > }
 > ```
-#### Priority
+### Priority
 The priority of this item to the defined slots compared to other items. The closer to 0, the higher the priority. Useful in combination with [View Requirements](#view-requirements) to display different items using conditionals. Defaults to 0 if not provided.
 > ```json
 > "priority": 10
 > ```
-#### View Requirements
+### View Requirements
 Define when an item is allowed to be displayed using conditionals. All listed requirements must be met in order for the item to be displayed. Useful in combination with [Priority](#priority) to display different items using conditionals. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
 > ```json
 > "view_requirements": {
@@ -128,7 +187,7 @@ Define when an item is allowed to be displayed using conditionals. All listed re
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
 >     }
->   }
+>   },
 >   "deny_actions": {
 >     "deny_action_1": {
 >       "type": "MESSAGE",
@@ -143,36 +202,62 @@ Define when an item is allowed to be displayed using conditionals. All listed re
 >   }
 > },
 > ```
-## Actions
-A MAP of actions that are performed when interacting with an item in some way (clicking and dropping). Each entry needs its unique string identifier.
+### Actions
+A list of Actions that are executed when the item is clicked on. The [Click Type](#click-types) must be correct and any [Click Requirements](#click-requirements-item-actions-only) defined must succeed before the actions are executed. See [Actions](#actions) for more information.
 > ```json
 > "actions": {
 >   "action_1": {
 >     "type": "COMMAND_CONSOLE",
->     "click": "ALL",
+>     "click": "ANY",
 >     "commands": ["give %player% diamond_sword 1"]
 >   },
 >   "action_2": {
 >     "type": "MESSAGE",
->     "click": "ALL",
+>     "click": "ANY",
 >     "message": ["<blue>You have received the Example Sword!"]
 >   }
 > }
+# Actions
+Actions are a list of well, actions, that are executed either when an item is clicked on (and the Click Type is correct), a GUI is opened/closed, or a Requirement has failed/succeeded, depending on where they are defined. A list of requirements can be defined that will be checked before the action can be ran. Each entry in each actions section must have a unique string identifier. See [Action Types](#action-types) for the types and additonal options. 
+> ```json
+> "actions": {
+>   "action_1": {
+>     "type": "COMMAND_CONSOLE",
+>     "click": "ANY",
+>     "commands": ["give %player% diamond_sword 1"]
+>   },
+>   "action_2": {
+>     "type": "MESSAGE",
+>     "click": "ANY",
+>     "message": ["<blue>You have received the Example Sword!"]
+>   },
+>   "action_3": {
+>     "type": "COMMAND_CONSOLE",
+>     "click": "ANY",
+>     "commands": ["give %player% diamond 1"],
+>     "requirements": {
+>       "requirements": {
+>         "type": "PERMISSION",
+>         "permission": "test.permission"
+>       }
+>     }
+>   }
+> }
 > ```
-#### Type (required)
+### Type (required)
 The type of action that this entry is. Must be in full capitalization. A list of types can be found in [Action Types](#action-types).
 > ```json
 > "type": "MESSAGE"
 > ```
-#### Click
-The type of click that is required for this action to execute. Must be in full capitalization. A list of types can be found in [Click Types](#click-types). Defaults to ALL if not provided.
+### Click
+The type of click that is required for this action to execute. Must be in full capitalization. A list of types can be found in [Click Types](#click-types). Defaults to ANY if not provided.
 > ```json
-> "click": "ALL"
+> "click": "ANY"
 > ```
-#### Click Requirements
+### Requirements
 Define when an action is allowed to execute using conditionals. All listed requirements must be met in order for the action to be ran. The Click Type must be correct before the requirement will be checked. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
 > ```json
-> "click_requirements": {
+> "requirements": {
 >   "requirements": {
 >     "click_requirement_1": {
 >       "type": "PERMISSION",
@@ -193,10 +278,10 @@ Define when an action is allowed to execute using conditionals. All listed requi
 >   }
 > },
 > ```
-#### Additional Options
+### Additional Options
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
-### Action Types
+## Action Types
 | Identifier      | Description                         | Options                                                   |
 |-----------------|-------------------------------------|-----------------------------------------------------------|
 | MESSAGE         | Send a message to the player        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
@@ -208,7 +293,7 @@ Additional options are available depending on the type of action used. See [Acti
 | CLOSE_GUI       | Close this SkiesGUI for the player  | None |
 | GIVE_XP         | Give XP to the player               | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
 
-### Click Types
+## Click Types
 | Identifier        | Left Click | Shift Left Click | Right Click | Shift Right Click | Middle Click | Throw (Q) |
 |-------------------|------------|------------------|-------------|-------------------|--------------|-----------|
 | ANY               | &#x2611;   | &#x2611;         | &#x2611;    | &#x2611;          | &#x2611;     | &#x2611;  |
@@ -227,7 +312,7 @@ Additional options are available depending on the type of action used. See [Acti
 
 
 
-## Requirements
+# Requirements
 Requirements are a list of checks that must succeed for a GUI to open, Item to display, or Action to activate, depending on where it's used. A MAP of requirements must be listed that are checked when activated. A list of deny and success actions can then be defined that will activate when any requirement has failed or all have succeeded, respectively. Each entry in the requirements section must have a unique string identifier. See [Requirement Types](#requirement-types) for the types and additonal options. 
 > ```json
 > "<type>_requirements": {
@@ -251,21 +336,21 @@ Requirements are a list of checks that must succeed for a GUI to open, Item to d
 >   }
 > },
 > ```
-### Requirement
-#### Type (required)
+## Requirements
+### Type (required)
 The type of action that this entry is. Must be in full capitalization. A list of types can be found in [Action Types](#action-types).
 > ```json
 > "type": "MESSAGE"
 > ```
-#### Comparison
+### Comparison
 The type of comparison that this requirement should do. The usage changes depending on the requirement used. See [Comparison Types](#comparison-types) for more information. Defaults to == (equals) if not provided.
 > ```json
 > "comparison": "=="
 > ```
-#### Additional Options
+### Additional Options
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
-### Deny Actions
+## Deny Actions
 A MAP of actions that are performed when any requirement has failed. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "deny_actions": {
@@ -275,7 +360,7 @@ A MAP of actions that are performed when any requirement has failed. Each entry 
 >   }
 > },
 > ```
-### Success Actions
+## Success Actions
 A MAP of actions that are performed when all requirements has succeeded. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "success_actions": {
@@ -286,13 +371,13 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 > },
 > ```
 
-### Requirement Types
+## Requirement Types
 | Identifier      | Description                          | Options                                                                                    |
 |-----------------|--------------------------------------|--------------------------------------------------------------------------------------------|
 | PERMISSION      | Check if the player has a permission | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
 | ITEM            | Check if the player has an item      | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
 
-### Comparison Types
+## Comparison Types
 | Identifier | PERMISSION                  | ITEM                                    |
 |------------|-----------------------------|-----------------------------------------|
 | ==         | Has the Permission          | Has exactly `"amount"`                  |
