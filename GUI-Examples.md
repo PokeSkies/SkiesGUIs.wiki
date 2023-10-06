@@ -3,7 +3,7 @@ Example GUI configurations for SkiesGUIs! More will be added over time. Feel fre
 # Default
 Default example GUI provided with the Mod.
 <details>
-<summary>example_gui.json</summary>
+<summary><b>example_gui.json</b></summary>
 
 ```json
 {
@@ -28,7 +28,7 @@ Default example GUI provided with the Mod.
       "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
       "name": ""
     },
-    "item_1": {
+    "item_diamond_sword": {
       "item": "minecraft:diamond_sword",
       "slots": [10],
       "amount": 1,
@@ -56,7 +56,7 @@ Default example GUI provided with the Mod.
         }
       }
     },
-    "pokemon_1": {
+    "pokemon_pikachu": {
       "item": "cobblemon:pokemon_model",
       "slots": [11],
       "amount": 1,
@@ -91,7 +91,7 @@ Default example GUI provided with the Mod.
         }
       }
     },
-    "pokemon_2_a": {
+    "pokemon_random_a": {
       "item": "cobblemon:poke_ball",
       "slots": [12],
       "name": "<blue><b>Random Pokemon",
@@ -111,7 +111,7 @@ Default example GUI provided with the Mod.
         }
       }
     },
-    "pokemon_2_b": {
+    "pokemon_random_b": {
       "item": "cobblemon:master_ball",
       "slots": [12],
       "name": "<gold><b>Random Shiny Pokemon",
