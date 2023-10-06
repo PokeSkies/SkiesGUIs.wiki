@@ -282,16 +282,19 @@ Define when an action is allowed to execute using conditionals. All listed requi
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
 ## Action Types
-| Identifier      | Description                         | Options                                                   |
-|-----------------|-------------------------------------|-----------------------------------------------------------|
-| MESSAGE         | Send a message to the player        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
-| COMMAND_CONSOLE | Run a command as the console        | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
-| COMMAND_PLAYER  | Run a command as the player         | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr> |
-| BROADCAST       | Broadcast a message to all players  | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>         |
-| PLAYSOUND       | Play a sound to the player          | <pre>"sound": "\<sound identifier\>",<br>"volume": "\<float 0.0-1.0\>",<br>"pitch": "\<float 0.0-1.0\>"</pre><tr></tr> |
-| OPEN_GUI        | Open a SkiesGUI for the player      | <pre>"id": "\<gui id\>"</pre><tr></tr> |
-| CLOSE_GUI       | Close this SkiesGUI for the player  | None |
-| GIVE_XP         | Give XP to the player               | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
+| Identifier        | Description                               | Options                                                                      |
+|-------------------|-------------------------------------------|------------------------------------------------------------------------------|
+| MESSAGE           | Send a message to the player              | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>                |
+| COMMAND_CONSOLE   | Run a command as the console              | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr>                    |
+| COMMAND_PLAYER    | Run a command as the player               | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr>                    |
+| BROADCAST         | Broadcast a message to all players        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>                |
+| PLAYSOUND         | Play a sound to the player                | <pre>"sound": "\<sound identifier\>",<br>"volume": "\<float 0.0-1.0\>",<br>"pitch": "\<float 0.0-1.0\>"</pre><tr></tr> |
+| OPEN_GUI          | Open a SkiesGUI for the player            | <pre>"id": "\<gui id\>"</pre><tr></tr>                                       |
+| CLOSE_GUI         | Close this SkiesGUI for the player        | None                                                                         |
+| GIVE_XP           | Give XP to the player                     | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr>        |
+| CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 
 ## Click Types
 | Identifier        | Left Click | Shift Left Click | Right Click | Shift Right Click | Middle Click | Throw (Q) |
@@ -372,13 +375,14 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 > ```
 
 ## Requirement Types
-| Identifier      | Description                          | Options                                                                                    |
-|-----------------|--------------------------------------|--------------------------------------------------------------------------------------------|
-| PERMISSION      | Check if the player has a permission | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
-| ITEM            | Check if the player has an item      | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| Identifier      | Description                                   | Options                                                                                    |
+|-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
+| PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
+| ITEM            | Check if the player has an item               | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr>               |
 
 ## Comparison Types
-| Identifier | PERMISSION                  | ITEM                                    |
+| Identifier | PERMISSION                  | ITEM/CURRENCY                           |
 |------------|-----------------------------|-----------------------------------------|
 | ==         | Has the Permission          | Has exactly `"amount"`                  |
 | !=         | Doesn't have the Permission | Does not have exactly `"amount"`        |
