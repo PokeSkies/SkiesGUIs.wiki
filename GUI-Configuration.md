@@ -339,21 +339,21 @@ Requirements are a list of checks that must succeed for a GUI to open, Item to d
 >   }
 > },
 > ```
-## Requirements
-### Type (required)
+### Requirements
+#### Type (required)
 The type of action that this entry is. Must be in full capitalization. A list of types can be found in [Action Types](#action-types).
 > ```json
 > "type": "MESSAGE"
 > ```
-### Comparison
+#### Comparison
 The type of comparison that this requirement should do. The usage changes depending on the requirement used. See [Comparison Types](#comparison-types) for more information. Defaults to == (equals) if not provided.
 > ```json
 > "comparison": "=="
 > ```
-### Additional Options
+#### Additional Options
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
-## Deny Actions
+### Deny Actions
 A MAP of actions that are performed when any requirement has failed. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "deny_actions": {
@@ -363,7 +363,7 @@ A MAP of actions that are performed when any requirement has failed. Each entry 
 >   }
 > },
 > ```
-## Success Actions
+### Success Actions
 A MAP of actions that are performed when all requirements has succeeded. Each entry needs its unique string identifier. See [Actions](#actions) for more information.
 > ```json
 > "success_actions": {
