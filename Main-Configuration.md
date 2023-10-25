@@ -21,3 +21,4 @@ The following are the different types of Economy Integrations supported.
 | Identifier | Mod                                           |
 |------------|-----------------------------------------------|
 | IMPACTOR   | [Impactor](https://modrinth.com/mod/impactor) |
+| PEBBLES    | Pebbles Economy                               |
