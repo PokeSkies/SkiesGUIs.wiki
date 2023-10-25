@@ -218,7 +218,7 @@ A list of Actions that are executed when the item is clicked on. The [Click Type
 >   }
 > }
 # Actions
-Actions are a list of well, actions, that are executed either when an item is clicked on (and the Click Type is correct), a GUI is opened/closed, or a Requirement has failed/succeeded, depending on where they are defined. A list of requirements can be defined that will be checked before the action can be ran. Each entry in each actions section must have a unique string identifier. See [Action Types](#action-types) for the types and additonal options. 
+Actions are a list of well, actions, that are executed either when an item is clicked on (and the Click Type is correct), a GUI is opened/closed, or a Requirement has failed/succeeded, depending on where they are defined. A list of requirements can be defined that will be checked before the action can be ran. Additionally, chance and delay values can be defined to add odds of successful execution or delaying the execution, respectively.  Each entry in each actions section must have a unique string identifier. See [Action Types](#action-types) for the types and additonal options. 
 > ```json
 > "actions": {
 >   "action_1": {
@@ -241,6 +241,18 @@ Actions are a list of well, actions, that are executed either when an item is cl
 >         "permission": "test.permission"
 >       }
 >     }
+>   },
+>   "chance_action_1": {
+>     "type": "MESSAGE",
+>     "click": "ANY",
+>     "chance": 0.5,
+>     "message": ["<gold>This is a RARE message!"]
+>   },
+>   "delayed_action_1": {
+>     "type": "MESSAGE",
+>     "click": "ANY",
+>     "delay": 100,
+>     "message": ["<blue>You received the Example Sword 5 seconds ago!"]
 >   }
 > }
 > ```
@@ -253,6 +265,16 @@ The type of action that this entry is. Must be in full capitalization. A list of
 The type of click that is required for this action to execute. Must be in full capitalization. A list of types can be found in [Click Types](#click-types). Defaults to ANY if not provided.
 > ```json
 > "click": "ANY"
+> ```
+### Delay
+The time in ticks (20 ticks a second) until the action should be executed. Defaults to 0 (no delay) if not provided.
+> ```json
+> "delay": 100
+> ```
+### Chance
+The chance that this action should be executed. Allowed values are between `0.0` and `1.0`. An example of a 50% chance would be `0.5`. Defaults to no chance check if not provided.
+> ```json
+> "chance": 0.5
 > ```
 ### Requirements
 Define when an action is allowed to execute using conditionals. All listed requirements must be met in order for the action to be ran. The Click Type must be correct before the requirement will be checked. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
@@ -295,6 +317,8 @@ Additional options are available depending on the type of action used. See [Acti
 | CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| ITEM_GIVE         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| ITEM_TAKE         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
 
 ## Click Types
 | Identifier        | Left Click | Shift Left Click | Right Click | Shift Right Click | Middle Click | Throw (Q) |
@@ -378,15 +402,18 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 | Identifier      | Description                                   | Options                                                                                    |
 |-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
 | PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
-| ITEM            | Check if the player has an item               | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| ITEM            | Check if the player has an item. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
 | CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr>               |
+| PLACEHOLDER     | An input string will be parsed and checked against an output string. Strict will define if capitalization needs to be exact | <pre>"input": "\<string\>",<br>"output": "\<string\>",<br>"strict": false</pre><tr></tr> |     |
+| JAVASCRIPT      | An expression string will be parsed and then evaluated by the GraalVM JavaScript engine. The expression should return a boolean value | <pre>"expression": "\<string\>"</pre><tr></tr> |
+| PLAN_PLAYTIME   | Check the player's playtime. Requires the Plan mod. | <pre>"time": "\<seconds\>"</pre><tr></tr>               |
 
 ## Comparison Types
-| Identifier | PERMISSION                  | ITEM/CURRENCY                           |
-|------------|-----------------------------|-----------------------------------------|
-| ==         | Has the Permission          | Has exactly `"amount"`                  |
-| !=         | Doesn't have the Permission | Does not have exactly `"amount"`        |
-| >          |                             | Has greater than `"amount"`             |
-| <          |                             | Has less than `"amount"`                |
-| >=         |                             | Has greater than or equal to `"amount"` |
-| <=         |                             | Has less than or equal to `"amount"`    |
+| Identifier | PERMISSION                  | ITEM/CURRENCY                           | PLACEHOLDER                 | JAVASCRIPT               |
+|------------|-----------------------------|-----------------------------------------|-----------------------------|--------------------------|
+| ==         | Has the Permission          | Has exactly `"amount"`                  | Input matches Output        | Expression returns true  |
+| !=         | Doesn't have the Permission | Does not have exactly `"amount"`        | Input does not match Output | Expression returns false |
+| >          |                             | Has greater than `"amount"`             |                             |                          |
+| <          |                             | Has less than `"amount"`                |                             |                          |
+| >=         |                             | Has greater than or equal to `"amount"` |                             |                          |
+| <=         |                             | Has less than or equal to `"amount"`    |                             |                          |
