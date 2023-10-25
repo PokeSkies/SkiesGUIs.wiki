@@ -67,7 +67,7 @@ Define requirements that must be met before a GUI can be opened. Optionally, [Ac
 > ```json
 > "view_requirements": {
 >   "requirements": {
->     "click_requirement_1": {
+>     "example_requirement_1": {
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
 >     }
@@ -183,7 +183,7 @@ Define when an item is allowed to be displayed using conditionals. All listed re
 > ```json
 > "view_requirements": {
 >   "requirements": {
->     "click_requirement_1": {
+>     "example_requirement_1": {
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
 >     }
@@ -281,7 +281,7 @@ Define when an action is allowed to execute using conditionals. All listed requi
 > ```json
 > "requirements": {
 >   "requirements": {
->     "click_requirement_1": {
+>     "example_requirement_1": {
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
 >     },
@@ -344,7 +344,7 @@ Requirements are a list of checks that must succeed for a GUI to open, Item to d
 > ```json
 > "<type>_requirements": {
 >   "requirements": {
->     "click_requirement_1": {
+>     "example_requirement_1": {
 >       "type": "PERMISSION",
 >       "permission": "test.permission"
 >     },
