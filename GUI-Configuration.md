@@ -111,10 +111,24 @@ Items define what the GUI contains and how they behave when interacting with the
       },
       "priority": 1,
       "view_requirements": {
-        "requirement_1": {
-          "type": "PERMISSION",
-          "permission": "test.permission"
-        }
+        "requirements": {
+            "requirement_1": {
+                "type": "PERMISSION",
+                "permission": "test.permission"
+            }
+        },
+        "success_actions": {},
+        "deny_actions": {}
+      },
+      "click_requirements": {
+        "requirements": {
+            "requirement_1": {
+                "type": "PERMISSION",
+                "permission": "test.permission.2"
+            }
+        },
+        "success_actions": {},
+        "deny_actions": {}
       },
       "actions": {
         "action_1": {
@@ -202,10 +216,10 @@ Define when an item is allowed to be displayed using conditionals. All listed re
 >   }
 > },
 > ```
-### Actions
+### Click Actions
 A list of Actions that are executed when the item is clicked on. The [Click Type](#click-types) must be correct and any [Click Requirements](#click-requirements-item-actions-only) defined must succeed before the actions are executed. See [Actions](#actions) for more information.
 > ```json
-> "actions": {
+> "click_actions": {
 >   "action_1": {
 >     "type": "COMMAND_CONSOLE",
 >     "click": "ANY",
@@ -217,6 +231,30 @@ A list of Actions that are executed when the item is clicked on. The [Click Type
 >     "message": ["<blue>You have received the Example Sword!"]
 >   }
 > }
+### Click Requirements
+Define when an item's actions are allowed to be executed when clicked on using conditionals. All listed requirements must be met in order for any actions to be ran or checked. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
+> ```json
+> "click_requirements": {
+>   "requirements": {
+>     "example_requirement_1": {
+>       "type": "PERMISSION",
+>       "permission": "test.permission"
+>     }
+>   },
+>   "deny_actions": {
+>     "deny_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<red>You do not have permission!"]
+>     }
+>   },
+>   "success_actions": {
+>     "success_action_1": {
+>       "type": "MESSAGE",
+>       "message": ["<green>You do have permission!"]
+>     }
+>   }
+> },
+> ```
 # Actions
 Actions are a list of well, actions, that are executed either when an item is clicked on (and the Click Type is correct), a GUI is opened/closed, or a Requirement has failed/succeeded, depending on where they are defined. A list of requirements can be defined that will be checked before the action can be ran. Additionally, chance and delay values can be defined to add odds of successful execution or delaying the execution, respectively.  Each entry in each actions section must have a unique string identifier. See [Action Types](#action-types) for the types and additonal options. 
 > ```json
@@ -279,7 +317,7 @@ The chance that this action should be executed. Allowed values are between `0.0`
 ### Requirements
 Define when an action is allowed to execute using conditionals. All listed requirements must be met in order for the action to be ran. The Click Type must be correct before the requirement will be checked. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
 > ```json
-> "requirements": {
+> "<type>_requirements": {
 >   "requirements": {
 >     "example_requirement_1": {
 >       "type": "PERMISSION",
@@ -311,9 +349,10 @@ Additional options are available depending on the type of action used. See [Acti
 | COMMAND_PLAYER    | Run a command as the player               | <pre>"commands": [<br>  "\<command\>"<br>]</pre><tr></tr>                    |
 | BROADCAST         | Broadcast a message to all players        | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>                |
 | PLAYSOUND         | Play a sound to the player                | <pre>"sound": "\<sound identifier\>",<br>"volume": "\<float 0.0-1.0\>",<br>"pitch": "\<float 0.0-1.0\>"</pre><tr></tr> |
-| OPEN_GUI          | Open a SkiesGUI for the player            | <pre>"id": "\<gui id\>"</pre><tr></tr>                                       |
-| CLOSE_GUI         | Close this SkiesGUI for the player        | None                                                                         |
-| GIVE_XP           | Give XP to the player                     | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr>        |
+| OPEN_GUI          | Open a GUI for the player                 | <pre>"id": "\<gui id\>"</pre><tr></tr> |
+| CLOSE_GUI         | Close this GUI for the player             | None |
+| REFRESH_GUI       | Refresh the player's current GUI          | None |
+| GIVE_XP           | Give XP to the player                     | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
 | CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
@@ -401,19 +440,20 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 ## Requirement Types
 | Identifier      | Description                                   | Options                                                                                    |
 |-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
-| PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
+| PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr> |
 | ITEM            | Check if the player has an item. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
-| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr>               |
-| PLACEHOLDER     | An input string will be parsed and checked against an output string. Strict will define if capitalization needs to be exact | <pre>"input": "\<string\>",<br>"output": "\<string\>",<br>"strict": false</pre><tr></tr> |     |
+| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| PLACEHOLDER     | An input string will be parsed and checked against an output string. Strict will define if capitalization needs to be exact | <pre>"input": "\<string\>",<br>"output": "\<string\>",<br>"strict": false</pre><tr></tr> |
 | JAVASCRIPT      | An expression string will be parsed and then evaluated by the GraalVM JavaScript engine. The expression should return a boolean value | <pre>"expression": "\<string\>"</pre><tr></tr> |
-| PLAN_PLAYTIME   | Check the player's playtime. Requires the Plan mod. | <pre>"time": "\<seconds\>"</pre><tr></tr>               |
+| DIMENSION       | Check if the player is in a dimension | <pre>"id": "\<mod:id\>"</pre><tr></tr> |
+| PLAN_PLAYTIME   | Check the player's playtime. Requires the Plan mod. | <pre>"time": "\<seconds\>"</pre><tr></tr> |
 
 ## Comparison Types
-| Identifier | PERMISSION                  | ITEM/CURRENCY                           | PLACEHOLDER                 | JAVASCRIPT               |
-|------------|-----------------------------|-----------------------------------------|-----------------------------|--------------------------|
-| ==         | Has the Permission          | Has exactly `"amount"`                  | Input matches Output        | Expression returns true  |
-| !=         | Doesn't have the Permission | Does not have exactly `"amount"`        | Input does not match Output | Expression returns false |
-| >          |                             | Has greater than `"amount"`             |                             |                          |
-| <          |                             | Has less than `"amount"`                |                             |                          |
-| >=         |                             | Has greater than or equal to `"amount"` |                             |                          |
-| <=         |                             | Has less than or equal to `"amount"`    |                             |                          |
+| Identifier | PERMISSION/DIMENSION | ITEM/CURRENCY | PLACEHOLDER | JAVASCRIPT |
+|------------|----------------------|---------------|-------------|------------|
+| ==         | Returns equality check | Has exactly `"amount"` | Input matches Output | Expression returns true  |
+| !=         | Returns opposite of equality check | Does not have exactly `"amount"` | Input does not match Output | Expression returns false |
+| >          | | Has greater than `"amount"` | | |
+| <          | | Has less than `"amount"` | | |
+| >=         | | Has greater than or equal to `"amount"` | | |
+| <=         | | Has less than or equal to `"amount"` | | |
