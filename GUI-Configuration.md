@@ -356,8 +356,8 @@ Additional options are available depending on the type of action used. See [Acti
 | CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
-| ITEM_GIVE         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
-| ITEM_TAKE         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
+| GIVE_ITEM         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| TAKE_ITEM         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
 
 ## Click Types
 | Identifier        | Left Click | Shift Left Click | Right Click | Shift Right Click | Middle Click | Throw (Q) |
