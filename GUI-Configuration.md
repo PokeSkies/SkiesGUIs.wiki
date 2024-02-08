@@ -317,7 +317,7 @@ The chance that this action should be executed. Allowed values are between `0.0`
 ### Requirements
 Define when an action is allowed to execute using conditionals. All listed requirements must be met in order for the action to be ran. The Click Type must be correct before the requirement will be checked. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
 > ```json
-> "<type>_requirements": {
+> "requirements": {
 >   "requirements": {
 >     "example_requirement_1": {
 >       "type": "PERMISSION",
