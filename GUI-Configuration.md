@@ -6,6 +6,10 @@ These options define the GUI used and what settings are applied to it
 > {
 >   "title": "<dark_gray>Example GUI",
 >   "size": 3,
+>   "alias_commands": [],
+>   "open_actions": {},
+>   "close_actions": {},
+>   "open_requirements": {},
 >   "items": {}
 > }
 > ```
