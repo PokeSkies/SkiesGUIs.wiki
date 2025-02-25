@@ -17,5 +17,10 @@ Learn how to configure a GUI in the [GUI Configuration](https://github.com/PokeS
 
 ***
 
+### Supported Economies
+For actions/requirements relating to currencies, see [Supported Economies](https://github.com/PokeSkies/SkiesGUIs/wiki/Supported-Economies).
+
+***
+
 ### Examples
 Example GUIs can be found found [here](https://github.com/PokeSkies/SkiesGUIs/wiki/GUI-Examples).
