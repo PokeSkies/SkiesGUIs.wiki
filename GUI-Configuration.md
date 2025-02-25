@@ -101,13 +101,13 @@ Items define what the GUI contains and how they behave when interacting with the
       "name": "<blue><b>Example Sword",
       "lore": ["<gray><italic>Example lore!"],
       "nbt": {
-        "Enchantments": [
-          {
-            "lvl": 3,
-            "id": "minecraft:unbreaking"
-          }
-        ],
-        "HideFlags": 1
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:unbreaking": 3
+          },
+          "show_in_tooltip": false
+        },
+        "minecraft:hide_additional_tooltip": {}
       },
       "priority": 1,
       "view_requirements": {
@@ -178,13 +178,13 @@ A list of lore to override the item with. Defaults to an empty list if not provi
 An NBT Compound that is set onto the item. This follows the same formatting as applying NBT to an item via `/give`. No additional NBT is applied if not provided.
 > ```json
 > "nbt": {
->   "Enchantments": [
->     {
->       "lvl": 3,
->       "id": "minecraft:unbreaking"
->     }
->   ],
->   "HideFlags": 1
+> "minecraft:enchantments": {
+>     "levels": {
+>     "minecraft:unbreaking": 3
+>     },
+>     "show_in_tooltip": false
+> },
+> "minecraft:hide_additional_tooltip": {}
 > }
 > ```
 ### Priority
@@ -342,6 +342,8 @@ Define when an action is allowed to execute using conditionals. All listed requi
 Additional options are available depending on the type of action used. See [Action Types](#action-types) for each type's additional options.
 
 ## Action Types
+These are the available Action Types and their respective settings. Some settings are optional, while others may be required.
+- `<economy_type>` is the ID of a supported economy mod. A list can be found [here](https://github.com/PokeSkies/SkiesGUIs/wiki/Supported-Economies).
 | Identifier        | Description                               | Options                                                                      |
 |-------------------|-------------------------------------------|------------------------------------------------------------------------------|
 | MESSAGE           | Send a message to the player              | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>                |
@@ -353,9 +355,9 @@ Additional options are available depending on the type of action used. See [Acti
 | CLOSE_GUI         | Close this GUI for the player             | None |
 | REFRESH_GUI       | Refresh the player's current GUI          | None |
 | GIVE_XP           | Give XP to the player                     | <pre>"amount": "\<int\>",<br>"level": "\<true/false\>"</pre><tr></tr> |
-| CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
-| CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
-| CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"economy": "\<economy_type\>",<br>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"economy": "\<economy_type\>",<br>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY_SET      | Set the balance of a player's account     | <pre>"economy": "\<economy_type\>",<br>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | GIVE_ITEM         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
 | TAKE_ITEM         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
 
@@ -438,11 +440,13 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 > ```
 
 ## Requirement Types
+These are the available Requirement Types and their respective settings. Some settings are optional, while others may be required.
+- `<economy_type>` is the ID of a supported economy mod. A list can be found [here](https://github.com/PokeSkies/SkiesGUIs/wiki/Supported-Economies).
 | Identifier      | Description                                   | Options                                                                                    |
 |-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
 | PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr> |
 | ITEM            | Check if the player has an item. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
-| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| CURRENCY        | Check if the player has an amount of currency | <pre>"economy": "\<economy_type\>",<br>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | PLACEHOLDER     | An input string will be parsed and checked against an output string. Strict will define if capitalization needs to be exact | <pre>"input": "\<string\>",<br>"output": "\<string\>",<br>"strict": false</pre><tr></tr> |
 | JAVASCRIPT      | An expression string will be parsed and then evaluated by the GraalVM JavaScript engine. The expression should return a boolean value | <pre>"expression": "\<string\>"</pre><tr></tr> |
 | DIMENSION       | Check if the player is in a dimension | <pre>"id": "\<mod:id\>"</pre><tr></tr> |
