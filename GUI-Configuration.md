@@ -361,6 +361,7 @@ These are the available Action Types and their respective settings. Some setting
 | CURRENCY_SET      | Set the balance of a player's account     | <pre>"economy": "\<economy_type\>",<br>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | GIVE_ITEM         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
 | TAKE_ITEM         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
+| MOLANG            | Executes a set of molang scripts/expressions | <pre>"script": [\"\<expression\>\"]</pre><tr></tr> |
 
 ## Click Types
 | Identifier        | Left Click | Shift Left Click | Right Click | Shift Right Click | Middle Click | Throw (Q) |
