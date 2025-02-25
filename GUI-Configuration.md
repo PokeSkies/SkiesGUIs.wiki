@@ -344,6 +344,7 @@ Additional options are available depending on the type of action used. See [Acti
 ## Action Types
 These are the available Action Types and their respective settings. Some settings are optional, while others may be required.
 - `<economy_type>` is the ID of a supported economy mod. A list can be found [here](https://github.com/PokeSkies/SkiesGUIs/wiki/Supported-Economies).
+
 | Identifier        | Description                               | Options                                                                      |
 |-------------------|-------------------------------------------|------------------------------------------------------------------------------|
 | MESSAGE           | Send a message to the player              | <pre>"message": [<br>  "\<message here\>"<br>]</pre><tr></tr>                |
@@ -442,6 +443,7 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 ## Requirement Types
 These are the available Requirement Types and their respective settings. Some settings are optional, while others may be required.
 - `<economy_type>` is the ID of a supported economy mod. A list can be found [here](https://github.com/PokeSkies/SkiesGUIs/wiki/Supported-Economies).
+
 | Identifier      | Description                                   | Options                                                                                    |
 |-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
 | PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr> |
