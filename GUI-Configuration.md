@@ -178,13 +178,13 @@ A list of lore to override the item with. Defaults to an empty list if not provi
 An NBT Compound that is set onto the item. This follows the same formatting as applying NBT to an item via `/give`. No additional NBT is applied if not provided.
 > ```json
 > "nbt": {
-> "minecraft:enchantments": {
+>   "minecraft:enchantments": {
 >     "levels": {
 >     "minecraft:unbreaking": 3
 >     },
 >     "show_in_tooltip": false
-> },
-> "minecraft:hide_additional_tooltip": {}
+>   },
+>   "minecraft:hide_additional_tooltip": {}
 > }
 > ```
 ### Priority
