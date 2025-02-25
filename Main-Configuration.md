@@ -1,8 +1,7 @@
 The guide explains configuring the main `config.json` file for SkiesGUIs
 > ```json
 > {
->   "debug": false,
->   "economy": "IMPACTOR"
+>   "debug": false
 > }
 > ```
 # Config Options
@@ -11,14 +10,3 @@ Toggles the debugging status to make finding mistakes easier. Actual errors with
 >```json
 > "debug": false
 >```
-### Economy
-Controls the economy integration used for SkiesGUIs. Economy integrations are used for Currency requirements and actions. The mod will still load even if an integration is not found, but Currency requirements and actions will not function.
->```json
-> "economy": "IMPACTOR"
->```
-#### Economy Types
-The following are the different types of Economy Integrations supported.
-| Identifier | Mod                                           |
-|------------|-----------------------------------------------|
-| IMPACTOR   | [Impactor](https://modrinth.com/mod/impactor) |
-| PEBBLES    | Pebbles Economy                               |
