@@ -26,7 +26,9 @@ Default example GUI provided with the Mod.
     "background": {
       "item": "minecraft:blue_stained_glass_pane",
       "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
-      "name": ""
+      "nbt": {
+        "minecraft:hide_tooltip": {}
+      }
     },
     "item_diamond_sword": {
       "item": "minecraft:diamond_sword",
@@ -35,13 +37,13 @@ Default example GUI provided with the Mod.
       "name": "<blue><b>Example Sword",
       "lore": ["<gray><italic>Example lore!"],
       "nbt": {
-        "Enchantments": [
-          {
-            "lvl": 3,
-            "id": "minecraft:unbreaking"
-          }
-        ],
-        "HideFlags": 1
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:unbreaking": 3
+          },
+          "show_in_tooltip": false
+        },
+        "minecraft:hide_additional_tooltip": {}
       },
       "click_actions": {
         "action_1": {
@@ -53,6 +55,9 @@ Default example GUI provided with the Mod.
           "type": "MESSAGE",
           "click": "ANY",
           "message": ["<blue>You have received the Example Sword!"]
+        },
+        "refresh": {
+          "type": "REFRESH_GUI"
         }
       }
     },
@@ -66,7 +71,10 @@ Default example GUI provided with the Mod.
         "<gray><italic>Right Click for a <gold>shiny Pikachu"
       ],
       "nbt": {
-        "species": "cobblemon:pikachu"
+        "cobblemon:pokemon_item": {
+          "species": "cobblemon:pikachu",
+          "aspects": ["shiny"]
+        }
       },
       "click_actions": {
         "normal_action": {
@@ -98,7 +106,7 @@ Default example GUI provided with the Mod.
       "lore": ["<gray><italic>Click for a random Pokemon"],
       "priority": 2,
       "nbt": {
-        "HideTooltip": true
+        "minecraft:hide_additional_tooltip": {}
       },
       "click_actions": {
         "pokemon": {
@@ -118,7 +126,7 @@ Default example GUI provided with the Mod.
       "lore": ["<gray><italic>Click for a random Shiny Pokemon"],
       "priority": 1,
       "nbt": {
-        "HideTooltip": true
+        "minecraft:hide_additional_tooltip": {}
       },
       "view_requirements": {
         "requirements": {
@@ -137,6 +145,34 @@ Default example GUI provided with the Mod.
           "type": "MESSAGE",
           "message": ["<gold>You have received a random Shiny Pokemon!"]
         }
+      }
+    }
+  }
+}
+```
+</details>
+
+# Default Molang
+Default GUI config using a Molang script that is provided with the Mod.
+<details>
+<summary><b>example_gui.json</b></summary>
+
+```json
+{
+  "title": "<dark_gray>Example Molang",
+  "size": 1,
+  "open_actions": {
+    "molang": {
+      "type": "MOLANG",
+      "script": "q.gui.player.tell('test');"
+    }
+  },
+  "items": {
+    "background": {
+      "item": "minecraft:blue_stained_glass_pane",
+      "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "nbt": {
+        "minecraft:hide_tooltip": {}
       }
     }
   }
