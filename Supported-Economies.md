@@ -11,4 +11,4 @@ The following are the different types of Economy Integrations supported.
 | IMPACTOR   | [Impactor](https://modrinth.com/mod/impactor) |
 | PEBBLES    | Pebbles Economy                               |
 | COBBLEDOLLARS | [CobbleDollars](https://modrinth.com/mod/cobbledollars) |
-| BLANKET | [BlanketEconomy](https://modrinth.com/mod/blanketeconomy) |
+| BECONOMY | [BEconomy](https://modrinth.com/mod/beconomy) |
