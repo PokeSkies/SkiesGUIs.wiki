@@ -1,3 +1,6 @@
+> [!WARNING]
+> This Wiki has been replaced with the a new [documentation site](https://docs.skiesdev.com/skiesguis/getting_started/introduction/)! Information on this wiki page may be outdated and will be removed. Please use the new site!
+
 This guide explains creating and editing GUIs
 
 # GUI Options
